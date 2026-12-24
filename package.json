@@ -43,7 +43,8 @@
     "build:client": "node scripts/build-client.mjs",
     "test": "vitest run",
     "typecheck": "tsc -b tsconfig.json --noEmit",
-    "prepublishOnly": "npm run build && npm test"
+    "check:compat": "node scripts/check-compat.mjs",
+    "prepublishOnly": "npm run build && npm test && npm run check:compat"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.0.6-alpha.1",
