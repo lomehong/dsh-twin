@@ -697,10 +697,13 @@ export function presetDefinition(deps: OptionalDeps = detectOptionalDeps()): Twi
         // 可选 provider（codex / claude-code）：未装对应 Bundle 保持 disabled
         { id: 'tool-subagent-codex', name: '@deepseek-ai/dsh-tool-subagent', disabled: true, config: { provider: 'codex', toolName: 'subagent_codex', backgroundMode: 'one-shot', maxDepth: 'provider-managed' } },
         { id: 'tool-subagent-claude-code', name: '@deepseek-ai/dsh-tool-subagent', disabled: true, config: { provider: 'claude-code', toolName: 'subagent_claude_code', backgroundMode: 'one-shot', maxDepth: 'provider-managed' } },
-        { id: 'workflow-ptc', name: '@deepseek-ai/dsh-workflow-ptc', config: { provider: 'spawn' } },
-        { id: 'tool-workflow', name: '@deepseek-ai/dsh-tool-workflow' },
-        // 默认关闭（完成是 worker 自报、非独立评估）；需要时删 disabled 恢复
-        { id: 'tool-ralph', name: '@deepseek-ai/dsh-tool-ralph', disabled: true, config: { subagentProvider: 'spawn', maxRounds: 64 } },
+        // workflow-ptc / tool-workflow / tool-ralph 已移除（v0.9.11）：dsh 0.4.0 线把
+        // 工作流子系统移出主包（registry 止于 0.3.0-rc.5），组合引用缺失包会让整个
+        // 预设加载失败（0.4.0-alpha.1 实机故障）。上游恢复发布后可加回：
+        //   { id: 'workflow-ptc', name: '@deepseek-ai/dsh-workflow-ptc', config: { provider: 'spawn' } },
+        //   { id: 'tool-workflow', name: '@deepseek-ai/dsh-tool-workflow' },
+        //   // 默认关闭（完成是 worker 自报、非独立评估）；需要时删 disabled 恢复
+        //   { id: 'tool-ralph', name: '@deepseek-ai/dsh-tool-ralph', disabled: true, config: { subagentProvider: 'spawn', maxRounds: 64 } },
       ] },
     ],
   }
